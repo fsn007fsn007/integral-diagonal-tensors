@@ -1,0 +1,6 @@
+4 3 3 48 0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+4 4 4 48 0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+5 4 3 461 0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+5 5 4 461 0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+5 6 4 461 0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+5 7 5 461 0 Optimization terminated successfully. (HiGHS Status 7: Optimal)

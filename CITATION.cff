@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "A Local-Global Principle for Integral Diagonal Tensors and Their Finite Copy Complexity"
+authors:
+  - family-names: Alasmari
+    given-names: Fahad
+    affiliation: "Independent researcher"
+date-released: 2026-12-09
+type: article
+license: CC-BY-4.0
+doi: 10.5281/zenodo.24992334
+url: "https://doi.org/10.5281/zenodo.24992334"

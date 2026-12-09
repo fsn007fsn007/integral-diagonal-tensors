@@ -1,0 +1,597 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setlist[enumerate,1]{label=\textup{(\roman*)}}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\Cp}{C^{\mathrm{pack}}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\onto}{onto}
+\DeclareMathOperator{\diag}{diag}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+
+\title{A Local--Global Principle for Integral Diagonal Tensors\\ and Their Finite Copy Complexity}
+\author{Fahad Alasmari\\ \normalsize Independent researcher}
+\date{December 2026\\[2pt] \small DOI: \href{https://doi.org/10.5281/zenodo.24992334}{10.5281/zenodo.24992334}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For tensors $S,T$ of order $d$ over $\ZZ$, let $C_n(S,T)$ be the least number of direct-sum copies of $S^{\otimes n}$ that restrict to $T^{\otimes n}$ by integer linear maps on the legs. The growth rate of $C_n$ for diagonal tensors is known; we study its exact value. Our main result is a local--global principle, proved by interpolation: if $m\ge(d-1)(r-1)+2$, a diagonal tensor with nonzero integer weights $a_1,\dots,a_m$ restricts over $\ZZ$ to the diagonal tensor with integer weights $b_1,\dots,b_r$ if and only if it does so over $\ZZ_{(p)}$ for every prime $p$, and this holds if and only if for every $p$ the $b_i$ can be assigned distinct $a_j$ of no larger $p$-adic valuation. For $S=D(a_1,\dots,a_k)$ with pairwise coprime $a_j>1$ and the unit tensor $U_k$ of size $k$, this gives $C_n(S,U_k)=\ceil{(k/(k-1))^n}$ for all $k\ge2$, $n\ge1$ when $d=3$, and in every order $d\ge 4$ whenever $(k/(k-1))^n>d-2$.
+
+We compare this with the natural routing construction, in which disjoint groups of source terms are combined by B\'ezout's identity. Routing attains the same value for each fixed $k$ and all large $n$, and for $k\in\{3,4,5\}$ and all $n$. However, we characterise exactly when two copies suffice for routing, and show that they fail to suffice for infinitely many pairs $(k,n)$ with $(k/(k-1))^n<2$, the smallest $k$ being $51$, with $n=35$. Hence general integral restrictions are strictly more powerful than routing. Finally, the local--global principle fails without the hypothesis on $m$: for coprime $a,b>1$ and $d\ge3$ we show that $D(a,b)^{\otimes n}$ restricts to $D(1,ab)^{\otimes n}$ over every localisation $\ZZ_{(p)}$ but never over $\ZZ$, and that exactly two copies are needed for every~$n$.
+\end{abstract}
+
+\section{Introduction}
+
+A tensor $S$ \emph{restricts} to a tensor $T$ of the same order if $T$ is obtained from $S$ by applying a linear map to each leg. Over a field, all diagonal tensors with the same number of nonzero entries are equivalent. Over $\ZZ$ they are not, because a weight that is not $\pm1$ cannot be scaled away. This paper asks how many copies of a power of one integral diagonal tensor are needed to produce the same power of another, and answers the question exactly in several families.
+
+Fix an order $d\ge2$. For $a_1,\dots,a_k\in\ZZ$ write
+\[
+  D(a_1,\dots,a_k)=\sum_{j=1}^k a_j\,e_j^{\otimes d}\in(\ZZ^k)^{\otimes d},\qquad U_k=D(1,\dots,1).
+\]
+For a commutative ring $R$ we write $S\to_R T$ if there are matrices $M^{(1)},\dots,M^{(d)}$ over $R$ with $(M^{(1)}\otimes\dots\otimes M^{(d)})S=T$. Let $S^{\otimes n}$ be the $n$-th Kronecker power and $S^{\oplus c}$ the direct sum of $c$ copies. The \emph{copy complexity} is
+\[
+  C_n(S,T)=\min\bigl\{c\ge1:(S^{\otimes n})^{\oplus c}\to_\ZZ T^{\otimes n}\bigr\}.
+\]
+This is the copy cost $c_\ZZ(n;T\mid S)$ of Sheshadri \cite[Def.~2.2]{Sheshadri}, who determined its exponential growth rate for diagonal tensors over an arbitrary ring \cite[Prop.~3.5]{Sheshadri}, provided the source is \emph{positive}, that is, restricts to the scalar tensor $1$; for a diagonal source this means that its weights generate the unit ideal. For pairwise coprime $a_j>1$ the source $D(a_1,\dots,a_k)$ is positive, and the formula gives $\lim_n C_n(D(a_1,\dots,a_k),U_k)^{1/n}=k/(k-1)$. The rate leaves the values at finite $n$ undetermined, and these are our subject.
+
+\subsection*{Results}
+
+The main result concerns a single diagonal tensor. We write $v_p$ for the $p$-adic valuation, with $v_p(0)=\infty$, and $\ZZ_{(p)}$ for the localisation of $\ZZ$ at~$p$.
+
+\begin{theorem}[Local--global principle]\label{thm:interp}
+Let $d\ge2$ and $r\ge1$, let $a_1,\dots,a_m$ be nonzero integers and $b_1,\dots,b_r$ arbitrary integers, and suppose that
+\begin{equation}\label{eq:size}
+  m\ge(d-1)(r-1)+2 .
+\end{equation}
+The following are equivalent, for tensors of order $d$.
+\begin{enumerate}
+  \item\label{g:Z} $D(a_1,\dots,a_m)\to_\ZZ D(b_1,\dots,b_r)$.
+  \item\label{g:loc} $D(a_1,\dots,a_m)\to_{\ZZ_{(p)}}D(b_1,\dots,b_r)$ for every prime $p$.
+  \item\label{g:val} For every prime $p$ there is an injection $\pi_p\colon[r]\to[m]$ with $v_p(a_{\pi_p(i)})\le v_p(b_i)$ for all $i$.
+\end{enumerate}
+\end{theorem}
+
+The implications \ref{g:Z}\,$\Rightarrow$\,\ref{g:loc}\,$\Leftrightarrow$\,\ref{g:val} need only $r\le m$ in place of \eqref{eq:size}. The content of the theorem is that the local conditions suffice over $\ZZ$. For $d=3$, \eqref{eq:size} reads $m\ge2r$. We show that \eqref{eq:size} is sufficient, but not that it is optimal: Theorem~\ref{thm:local} below shows that some condition on $m$ is needed, and the least value that works is open (Problem~\ref{prob:m0}). For the unit tensor the criterion becomes a count.
+
+\begin{corollary}\label{cor:unit}
+Let $a_1,\dots,a_m$ be nonzero integers and suppose that \eqref{eq:size} holds. Then $D(a_1,\dots,a_m)\to_\ZZ U_r$ in order $d$ if and only if for every prime $p$ at least $r$ of the $a_j$ are not divisible by $p$.
+\end{corollary}
+
+For copies of powers, let $C_n^{\mathrm{loc}}(S,T)$ be the least $c$ such that $(S^{\otimes n})^{\oplus c}\to_{\ZZ_{(p)}}T^{\otimes n}$ for every prime $p$, or $\infty$ if there is none; we use the same convention for $C_n$.
+
+\begin{corollary}\label{cor:loc}
+Let $S=D(a_1,\dots,a_k)$ and $T=D(b_1,\dots,b_l)$ have order $d\ge3$, with $l\le k$ and all $a_j\neq0$. Then for every $n\ge1$
+\[
+  C_n^{\mathrm{loc}}(S,T)\ \le\ C_n(S,T)\ \le\ \max\bigl(C_n^{\mathrm{loc}}(S,T),\,d-1\bigr).
+\]
+In particular, in order $3$ the two numbers agree whenever $C_n^{\mathrm{loc}}(S,T)\ge2$.
+\end{corollary}
+
+By \ref{g:val}, $C_n^{\mathrm{loc}}$ is determined by counting valuations at the primes that divide some $a_j$. We now turn to unit targets.
+
+\begin{theorem}[Exact copy complexity]\label{thm:exact}
+Let $k\ge2$, let $a_1,\dots,a_k>1$ be pairwise coprime, let $S=D(a_1,\dots,a_k)$ have order $d\ge2$, and put $\ell=\ceil{(k/(k-1))^n}$. For every $n\ge1$,
+\[
+  \ell\ \le\ C_n(S,U_k)\ \le\ \max(\ell,d-1).
+\]
+In particular $C_n(S,U_k)=\ell$ for all $k\ge2$ and $n\ge1$ if $d\in\{2,3\}$, and whenever $(k/(k-1))^n>d-2$ if $d\ge4$.
+\end{theorem}
+
+A more elementary construction splits the source terms into disjoint groups, one for each target term, and combines each group by B\'ezout's identity. We call this \emph{routing}, and write $\Cp_n\ge C_n$ for the corresponding copy count (Definition~\ref{def:pack}). For the target $U_k$ it does not depend on~$d$.
+
+\begin{theorem}[Routing]\label{thm:routing}
+Let $S$ and $\ell$ be as in Theorem~\ref{thm:exact}, with $k\ge3$.
+\begin{enumerate}
+  \item\label{r:large} If $(k-1)^n\ge\frac{k(k-1)}2(k-2)^n$, then $\Cp_n(S,U_k)=\ell$. In particular this holds for each fixed $k$ and all large $n$.
+  \item\label{r:small} If $k\in\{3,4,5\}$, then $\Cp_n(S,U_k)=\ell$ for every $n\ge1$.
+  \item\label{r:two} Suppose $\ell=2$. Then $\Cp_n(S,U_k)=2$ if and only if for every integer $t$ with $k/2<t\le k$,
+  \begin{equation}\label{eq:threshold}
+    \#\{w\in[k]^n:\abs{\supp w}\ge t\}\ \le\ \#\{w\in[k]^n:\abs{\supp w}\le k-t\},
+  \end{equation}
+  where $\supp w$ is the set of labels occurring in $w$.
+  \item\label{r:inf} There are infinitely many pairs $(k,n)$ with $\ell=2$ and $\Cp_n(S,U_k)\ge3$. The set of $k$ for which such an $n$ exists has lower density at least
+  \[
+    2\eta=\frac{\ln2\,(3\ln2-2)}{6(1-\ln2)}=0.0299\ldots
+  \]
+\end{enumerate}
+\end{theorem}
+
+For $3\le k\le250$ the pairs in \ref{r:inf} are exactly
+\begin{equation}\label{eq:list}
+ (51,35),\ (64,44),\ (77,53),\ (139,96),\ (152,105),\ (165,114),\ (240,166).
+\end{equation}
+By Theorem~\ref{thm:exact}, in order $3$ two copies suffice at each of these pairs, so $C_n<\Cp_n$ there. The obstruction to routing is therefore not an obstruction to restriction. Combining the two theorems also settles order four up to this exceptional set.
+
+\begin{corollary}\label{cor:four}
+In order $d=4$, $C_n(S,U_k)=\ceil{(k/(k-1))^n}$ for all $k\ge2$ and $n\ge1$, except possibly when $k\ge3$, $(k/(k-1))^n<2$ and \eqref{eq:threshold} fails for some $t$; in that case $C_n(S,U_k)\in\{2,3\}$.
+\end{corollary}
+
+The gap between the two notions appears already for single small tensors, in every order.
+
+\begin{theorem}[Separation in every order]\label{thm:sep}
+Let $d\ge3$ and $m=d+1$. Choose distinct primes $p_T$ indexed by the $(m-2)$-element subsets $T\subset[m]$, and let $a_j=\prod_{T\ni j}p_T$. Then $S=D(a_1,\dots,a_m)$ of order $d$ satisfies $C_1(S,U_2)=1$ and $\Cp_1(S,U_2)=2$.
+\end{theorem}
+
+Our last result shows that some hypothesis such as \eqref{eq:size} is needed in Theorem~\ref{thm:interp}: the local--global principle fails when source and target have the same size.
+
+\begin{theorem}[Local--global obstruction]\label{thm:local}
+Let $a,b>1$ be coprime, $S=D(a,b)$ and $T=D(1,ab)$, of order $d$.
+\begin{enumerate}
+  \item\label{l:loc} $S^{\otimes n}\to_{\ZZ_{(p)}}T^{\otimes n}$ for every prime $p$ and every $n\ge1$, and likewise over $\QQ$.
+  \item\label{l:two} If $d=2$, then $S^{\otimes n}\to_\ZZ T^{\otimes n}$ for every $n\ge1$.
+  \item\label{l:glob} If $d\ge3$, then $S^{\otimes n}\not\to_\ZZ T^{\otimes n}$ for every $n\ge1$, and $C_n(S,T)=\Cp_n(S,T)=2$.
+\end{enumerate}
+\end{theorem}
+
+By contrast, the growth rate of the copy cost does satisfy a local--global formula: it is the maximum of the rates over the localisations at maximal ideals \cite[Thm.~4.1]{Sheshadri}. For $S$ and $T$ as in Theorem~\ref{thm:local} all these rates equal $1$, while for $d\ge3$ the copy count itself is $1$ locally and $2$ globally for every $n$.
+
+\subsection*{Relation to earlier work}
+
+The lower bound in Theorem~\ref{thm:exact} and the rate $k/(k-1)$ are contained in the framework of \cite{Sheshadri}; we include the short proof of the bound. That finite copy costs may behave differently from their rates is also noted there for pure ring extensions \cite[Thm.~2.11]{Sheshadri}. What we add are the local--global principle at finite level, the exact finite values, and the comparison of general restriction with routing. We searched for earlier results of this kind with all the tools available to us, including web and literature searches and AI-assisted search, and found none. We would be grateful to be told of any that we have missed. Asymptotic restriction over fields is the subject of Strassen's theory of the asymptotic spectrum \cite{Strassen}.
+
+In more detail, the results of \cite{Sheshadri} that bear on ours are the following.
+\begin{itemize}[leftmargin=*]
+  \item \emph{Rates.} By \cite[Prop.~3.5]{Sheshadri}, for a positive diagonal source the rate is a maximum over the bounded seminorms of the ring of a ratio of sums of seminorm values. It determines the limit of $C_n^{1/n}$ but not $C_n$ itself; Theorems~\ref{thm:exact} and~\ref{thm:routing} concern the latter.
+  \item \emph{Valuation rings.} Over a discrete valuation ring $V$ with uniformiser $\varpi$, \cite[Thm.~2.21, Example~2.22]{Sheshadri} computes the rate for diagonal tensors whose weights are powers of $\varpi$, and shows that for $T=D(1,\varpi)$ and $Q=D(1,\varpi^2)$ the rate is $(1+\sqrt2)/2$ although it is $1$ over the fraction field and over the residue field. Lemma~\ref{lem:local} below holds over any discrete valuation ring with the same proof, and gives the finite values. Counting weights by valuation, the least number of copies of $Q^{\otimes n}$ restricting to $T^{\otimes n}$ over $V$ is
+  \[
+    \max_{e\ge0}\ \Bigl\lceil\,\sum_{s\le e}\binom ns\Big/\sum_{s\le e/2}\binom ns\,\Bigr\rceil ,
+  \]
+  which equals $2,3,4$ for $n=1,2,3$; its $n$-th root tends to $(1+\sqrt2)/2$, consistent with \cite{Sheshadri}.
+  \item \emph{Local--global.} The rates satisfy a local--global formula over the localisations at maximal ideals \cite[Thm.~4.1]{Sheshadri}. Theorem~\ref{thm:interp} is a counterpart for finite copy counts of diagonal tensors under the size condition \eqref{eq:size}, and Theorem~\ref{thm:local} shows that the finite statement fails without such a condition, although the rates agree.
+  \item \emph{Descent.} Rates descend along pure ring extensions, while finite copy costs need not \cite[Thms.~2.11, 2.12]{Sheshadri}. The integral descent of \cite[Sect.~5]{Sheshadri} concerns asymptotic rank bounds obtained from geometric models, not diagonal tensors, and does not overlap with our results.
+\end{itemize}
+
+The rigidity used in Theorem~\ref{thm:local}\,\ref{l:glob}, namely that an equal-size restriction between diagonal tensors of order at least three is monomial, is a form of the uniqueness of tensor decompositions proved by Kruskal \cite{Kruskal} in order three; we give a short direct argument. The case $d=2$ is the Smith normal form. The packing problem behind Theorem~\ref{thm:routing} resembles the factorisation of complete uniform hypergraphs in Baranyai's theorem \cite{Baranyai}, but our set systems are not uniform, and part \ref{r:inf} shows that the balance of degrees is not sufficient here.
+
+All statements concern the existence of restrictions. Copy complexity is not a measure of arithmetic operations, and no computational speed-up is implied.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\paragraph{Words and weights.} Let $S=D(a_1,\dots,a_k)$. The terms of $S^{\otimes n}$ are indexed by words $w\in[k]^n$, with weight $\alpha(w)=\prod_i a_{w_i}$. Let $\supp w\subseteq[k]$ be the set of labels that occur in $w$ and $M(w)=[k]\setminus\supp w$ the set of missing labels. The terms of $(S^{\otimes n})^{\oplus c}$ are indexed by pairs (copy, word), which we call \emph{slots}. We write $\onto(n,s)$ for the number of surjections $[n]\to[s]$, so exactly $\onto(n,k-\abs M)$ words have missing set $M$.
+
+\begin{definition}\label{def:pack}
+A restriction from a diagonal tensor to a diagonal tensor is a \emph{routing} if for each source index $x$ there is one target index $\tau(x)$ such that every leg map sends $e_x$ to a multiple of $e_{\tau(x)}$. Let $\Cp_n(S,T)$ be the least $c$ for which there is a routing from $(S^{\otimes n})^{\oplus c}$ to $T^{\otimes n}$ over $\ZZ$.
+\end{definition}
+
+\begin{lemma}\label{lem:route}
+There is a routing $D(s_1,\dots,s_m)\to D(t_1,\dots,t_r)$ over $\ZZ$ if and only if there are pairwise disjoint sets $G_1,\dots,G_r\subseteq[m]$ with $\gcd(s_x:x\in G_i)\mid t_i$ for all $i$. Here $\gcd(\emptyset)=0$, so $G_i$ may be empty only if $t_i=0$.
+\end{lemma}
+\begin{proof}
+Given a routing, let $G_i=\tau^{-1}(i)$; then $t_i$ is an integer combination of the $s_x$ with $x\in G_i$. Conversely, write $t_i=\sum_{x\in G_i}u_xs_x$ with $u_x\in\ZZ$. For $x\in G_i$ let the first leg map send $e_x$ to $u_xe_i$ and the others send $e_x$ to $e_i$, and send all unused $e_x$ to $0$.
+\end{proof}
+
+If the $a_j>1$ are pairwise coprime, a prime divisor of $a_j$ divides $\alpha(w)$ exactly when $j\notin M(w)$. Hence a set $G$ of slots has weights with greatest common divisor $1$ if and only if
+\begin{equation}\label{eq:cover}
+  \bigcup_{w\in G}M(w)=[k].
+\end{equation}
+We call such a $G$ a \emph{covering group}. By Lemma~\ref{lem:route}, $\Cp_n(S,U_k)$ is the least $c$ such that $c$ copies of $[k]^n$ contain $k^n$ disjoint covering groups.
+
+\begin{lemma}\label{lem:local}
+Let $p$ be a prime, $d\ge2$, and let $a_1,\dots,a_m,b_1,\dots,b_r$ be integers with $r\le m$. Then $D(a_1,\dots,a_m)\to_{\ZZ_{(p)}}D(b_1,\dots,b_r)$ in order $d$ if and only if there is an injection $\pi\colon[r]\to[m]$ with $v_p(a_{\pi(i)})\le v_p(b_i)$ for all $i$.
+\end{lemma}
+\begin{proof}
+Given $\pi$, the quotients $b_i/a_{\pi(i)}$ lie in $\ZZ_{(p)}$ (if $a_{\pi(i)}=0$, then $b_i=0$, and we use $0$ instead). Let the first leg map send $e_{\pi(i)}$ to $(b_i/a_{\pi(i)})e_i$ and the others send $e_{\pi(i)}$ to $e_i$, and send the remaining basis vectors to $0$.
+
+Conversely, suppose there is a restriction. Flattening along the first leg gives matrices $A$ and $B$ with $B=XAY$ for some matrices $X,Y$ over $\ZZ_{(p)}$. Up to zero columns and the order of columns, $A$ and $B$ are the diagonal matrices with entries $a_j$ and $b_i$. For $e\ge0$ the image of $A$ modulo $p^{e+1}$ is isomorphic to $\bigoplus_j\ZZ/p^{\max(e+1-v_p(a_j),0)}$, so its minimal number of generators is $\#\{j:v_p(a_j)\le e\}$, and similarly for $B$. The image of $XAY$ is a quotient of a subgroup of the image of $A$. For finite abelian $p$-groups the minimal number of generators does not increase on passing to subgroups or quotients. Hence
+\[
+  \#\{i:v_p(b_i)\le e\}\le\#\{j:v_p(a_j)\le e\}\qquad\text{for all }e\ge0 .
+\]
+Together with $r\le m$, this says that after sorting both lists by valuation, the $i$-th smallest $v_p(a_j)$ is at most the $i$-th smallest $v_p(b_i)$. This gives $\pi$.
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+For $S$ as in Theorem~\ref{thm:exact}, $C_n(S,U_k)\ge\ceil{(k/(k-1))^n}$.
+\end{lemma}
+\begin{proof}
+Let $p$ be a prime dividing $a_1$. Exactly $(k-1)^n$ words avoid the label $1$, so $(S^{\otimes n})^{\oplus c}$ has $c(k-1)^n$ weights not divisible by $p$. The rank modulo $p$ of a flattening does not increase under restriction, so $c(k-1)^n\ge k^n$.
+\end{proof}
+
+\section{Proof of the local--global principle}\label{sec:interp}
+
+\begin{proof}[Proof of Theorem~\ref{thm:interp}]
+Clearly \ref{g:Z} implies \ref{g:loc}. By \eqref{eq:size} we have $m\ge r$, so \ref{g:loc} and \ref{g:val} are equivalent by Lemma~\ref{lem:local}. It remains to show that \ref{g:val} implies \ref{g:Z}. Put $h=(d-1)(r-1)$, so that $m\ge h+2$. In this proof we index the target weights as $b_0,\dots,b_{r-1}$, the basis of $\ZZ^r$ as $e_0,\dots,e_{r-1}$, and regard $\pi_p$ as a map on $\{0,\dots,r-1\}$.
+
+\smallskip\noindent\emph{Step 1: reduction to a lattice problem.}
+For $0\le i\le r-1$ let
+\[
+  L_i(t)=\binom ti\binom{r-1-t}{r-1-i},\qquad z(t)=(L_0(t),\dots,L_{r-1}(t))^{\top}.
+\]
+These are polynomials of degree $r-1$ taking integer values at integers. For $s\in\{0,\dots,r-1\}$ the first factor of $L_i(s)$ vanishes if $s<i$ and the second if $s>i$, so $z(s)=e_s$. Let $v(t)=(1,t,\dots,t^h)^{\top}$. The entries of $z(t)^{\otimes(d-1)}$ are polynomials of degree at most $h$, so there is a fixed rational matrix $F$ with
+\[
+  F\,v(t)=z(t)^{\otimes(d-1)}\quad\text{for all }t.
+\]
+Suppose we have integers $t_1,\dots,t_m$ and $x_{ij}$ with
+\begin{equation}\label{eq:lattice}
+  \sum_{j=1}^m a_jx_{ij}\,v(t_j)=b_i\,v(i)\qquad(0\le i\le r-1).
+\end{equation}
+Applying $F$ gives $\sum_ja_jx_{ij}\,z(t_j)^{\otimes(d-1)}=b_i\,e_i^{\otimes(d-1)}$. With $x_j=(x_{ij})_i\in\ZZ^r$ we obtain
+\[
+  \sum_{j=1}^m a_j\,x_j\otimes z(t_j)^{\otimes(d-1)}=\sum_{i=0}^{r-1}b_i\,e_i^{\otimes d}.
+\]
+This is a restriction over $\ZZ$: the first leg map sends $e_j$ to $x_j$ and the others send $e_j$ to $z(t_j)$. The matrix $F$ may have denominators, but it does not enter the leg maps.
+
+It remains to choose $t_1,\dots,t_m\in\ZZ$ such that $b_0v(0),\dots,b_{r-1}v(r-1)$ lie in the lattice $\Lambda=\sum_j\ZZ\,a_jv(t_j)\subseteq\ZZ^{h+1}$. Membership in a subgroup of $\ZZ^{h+1}$ can be tested locally, so it is enough that they lie in $\Lambda_p=\sum_j\ZZ_pa_jv(t_j)$ for every prime $p$, where $\ZZ_p$ denotes the $p$-adic integers.
+
+\smallskip\noindent\emph{Step 2: finitely many primes.}
+Let $P$ be the finite set of primes that divide some $a_j$ or are at most $m$. Fix $p\in P$. Choose distinct integers $\tau_1,\dots,\tau_m$ with $\tau_{\pi_p(i)}=i$ for $0\le i\le r-1$, which is possible because $\pi_p$ is injective. Let $W$ be the $(h+1)\times m$ matrix with columns $a_jv(\tau_j)$. Its column span over $\ZZ_p$ contains every $b_iv(i)$, since $a_{\pi_p(i)}v(i)$ is a column and $b_i/a_{\pi_p(i)}\in\ZZ_p$. Since $m\ge h+1$, the $\tau_j$ are distinct and the $a_j$ are nonzero, $W$ has a nonzero maximal minor. Let $h_p$ be its $p$-adic valuation; then $p^{h_p}\ZZ_p^{h+1}\subseteq W\ZZ_p^m$.
+
+We claim that any integers $t_j\equiv\tau_j\pmod{p^{h_p+1}}$ are suitable at $p$. Indeed, the matrix $W'$ with columns $a_jv(t_j)$ satisfies $W'=W+p^{h_p+1}E$ with $E$ integral, and $p^{h_p}E=WX$ for some matrix $X$ over $\ZZ_p$. So $W'=W(I+pX)$, and $I+pX$ is invertible over $\ZZ_p$. Hence $W'$ and $W$ have the same column span.
+
+By the Chinese remainder theorem, the conditions for all $p\in P$ together prescribe each $t_j$ modulo one integer $Q$ composed of primes in $P$.
+
+\smallskip\noindent\emph{Step 3: all other primes.}
+We choose $t_1,t_2,\dots,t_m$ in turn, in their classes modulo $Q$, so that for each $s$ they are distinct and
+\begin{equation}\label{eq:collision}
+  t_1,\dots,t_s\text{ occupy at least }s-1\text{ residue classes modulo every prime }p\notin P.
+\end{equation}
+For $s=1$ there is nothing to check. Suppose $t_1,\dots,t_{s-1}$ are chosen. Only finitely many primes $p\notin P$ divide some difference $t_i-t_j$ with $i<j<s$. For each of them, require that $t_s$ avoid the classes of $t_1,\dots,t_{s-1}$ modulo $p$, which is possible because $p>m>s-1$. By the Chinese remainder theorem there are infinitely many such $t_s$ in the given class modulo $Q$, and we take one different from $t_1,\dots,t_{s-1}$. For the primes just considered the number of occupied classes increases by one. For every other $p\notin P$, the integers $t_1,\dots,t_{s-1}$ are already distinct modulo $p$. So \eqref{eq:collision} holds for $s$.
+
+For $s=m$, at least $m-1\ge h+1$ of the $t_j$ are distinct modulo any given $p\notin P$. The corresponding Vandermonde minor is a unit in $\ZZ_p$, and so are all the $a_j$. Therefore $\Lambda_p=\ZZ_p^{h+1}$, which contains every $b_iv(i)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:unit}]
+For $b_1=\dots=b_r=1$, condition \ref{g:val} of Theorem~\ref{thm:interp} says that at least $r$ of the $a_j$ are not divisible by $p$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:loc}]
+The first inequality is clear. For the second we may assume that $C_n^{\mathrm{loc}}=C_n^{\mathrm{loc}}(S,T)$ is finite. Let $c=\max(C_n^{\mathrm{loc}},d-1)$. Then $(S^{\otimes n})^{\oplus c}$ has $m=ck^n$ nonzero weights and restricts to $T^{\otimes n}$ over every $\ZZ_{(p)}$, as additional copies can be mapped to $0$. The target has $r=l^n\le k^n$ weights, and as $d\ge3$,
+\[
+  (d-1)(r-1)+2=(d-1)r-(d-3)\le(d-1)k^n\le m .
+\]
+So Theorem~\ref{thm:interp} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+The lower bound is Lemma~\ref{lem:lower}. Let $c$ be a positive integer. A prime that divides some $a_j$ divides no other, and leaves $c(k-1)^n$ of the $ck^n$ weights of $(S^{\otimes n})^{\oplus c}$ invertible; any other prime leaves all of them invertible. By Lemma~\ref{lem:local}, $C_n^{\mathrm{loc}}(S,U_k)$ is therefore the least $c$ with $c(k-1)^n\ge k^n$, which is $\ell$. For $d\ge3$ the upper bound is Corollary~\ref{cor:loc}. For $d=2$ we have $\ell\ge2$, so with $r=k^n$ and $c=\ell$ the number of weights is at least $2r\ge r+1$, and Corollary~\ref{cor:unit} applies.
+
+Finally, $\ell\ge d-1$ holds automatically for $d\le3$, and for $d\ge4$ it is equivalent to $(k/(k-1))^n>d-2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sep}]
+Each $p_T$ leaves exactly two weights invertible, and every other prime leaves all of them invertible. Since $m=d+1=(d-1)(2-1)+2$, Corollary~\ref{cor:unit} with $r=2$ gives $C_1(S,U_2)=1$.
+
+Any $m-2$ of the weights have a common prime factor, so a group with greatest common divisor $1$ has at least $m-1$ elements. Two disjoint such groups need $2(m-1)>m$ slots, so $\Cp_1(S,U_2)\ge2$. On the other hand any $m-1$ of the weights have greatest common divisor $1$, because each $p_T$ misses two indices. So each of two copies supplies one group, and $\Cp_1(S,U_2)=2$.
+\end{proof}
+
+\begin{example}\label{ex:four}
+For $d=3$ and the primes $2,3,5,7,11,13$, Theorem~\ref{thm:sep} gives (for one assignment of the primes) $S=D(30,154,273,715)$, in which every two weights have a common factor. An explicit restriction $(A\otimes B\otimes B)S=U_2$ is given by
+\[
+A=\begin{pmatrix}1848077&-1961726&9312495&-3210696\\126529&-134310&637582&-219821\end{pmatrix},\quad
+B=\begin{pmatrix}-77&91&45&36\\78&-90&-44&-35\end{pmatrix}.
+\]
+The columns of $B$ are $z(t)=(1-t,t)^{\top}$ at the nodes $t=78,-90,-44,-35$, as in the proof of Theorem~\ref{thm:interp}. The identity amounts to eight integer equations, for instance
+\begin{align*}
+&30\cdot1848077\cdot77^2-154\cdot1961726\cdot91^2\\
+&\qquad{}+273\cdot9312495\cdot45^2-715\cdot3210696\cdot36^2=1.
+\end{align*}
+\end{example}
+
+\section{Routing that attains the lower bound}\label{sec:absorb}
+
+Throughout this section and the next, $k\ge3$ and $S=D(a_1,\dots,a_k)$ with pairwise coprime $a_j>1$. Let
+\[
+  A(k,n)=\onto(n,k-1),\qquad B(k,n)=\sum_{i=2}^{k-1}\binom{k-1}{i}\onto(n,k-i).
+\]
+For any fixed label $j$, these are the numbers of words $w$ with $M(w)=\{j\}$, and with $\abs{M(w)}\ge2$ and $j\notin M(w)$, respectively.
+
+\begin{proposition}\label{prop:absorb}
+If $A(k,n)\ge B(k,n)$, then $\Cp_n(S,U_k)=\ceil{(k/(k-1))^n}$.
+\end{proposition}
+\begin{proof}
+We partition the words of one copy of $[k]^n$ that miss at least one label into $(k-1)^n$ covering groups. For each $w$ with $\abs{M(w)}\ge2$, form a group from $w$ and, for every $j\notin M(w)$, one word with missing set exactly $\{j\}$. For each $j$ this uses $B(k,n)$ words with missing set $\{j\}$, and $A(k,n)$ are available. The $A(k,n)-B(k,n)$ words left over for each $j$ are combined into groups containing one word for every $j\in[k]$.
+
+All these groups satisfy \eqref{eq:cover}. Each contains exactly one word that misses the label $1$, and each word that misses the label $1$ is in one group. So there are $(k-1)^n$ groups. Taking $c=\ceil{(k/(k-1))^n}$ copies gives $c(k-1)^n\ge k^n$ disjoint covering groups, and the lower bound is Lemma~\ref{lem:lower}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:routing}\,\ref{r:large}]
+By the union bound, $A(k,n)\ge(k-1)^n-(k-1)(k-2)^n$. A word counted by $B(k,n)$ misses two labels other than $j$, so $B(k,n)\le\binom{k-1}2(k-2)^n$. Since $(k-1)+\binom{k-1}2=\frac{k(k-1)}2$, the hypothesis implies $A(k,n)\ge B(k,n)$. If the hypothesis holds for some $n$, it holds for all larger $n$, and it holds eventually because $(k-1)/(k-2)>1$.
+\end{proof}
+
+Table~\ref{tab:thresholds} lists the thresholds for small $k$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccccccccc}
+\toprule
+$k$ & 3&4&5&6&7&8&9&10&11&12\\
+\midrule
+$(k-1)^n\ge\frac{k(k-1)}2(k-2)^n$ iff $n\ge$ & 2&5&9&13&17&22&27&33&39&44\\
+$A(k,n)\ge B(k,n)$ iff $n\ge$ & 2&5&8&12&17&22&27&32&38&44\\
+\bottomrule
+\end{tabular}
+\caption{Thresholds for Proposition~\ref{prop:absorb}, computed in exact integer arithmetic.}
+\label{tab:thresholds}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:routing}\,\ref{r:small}]
+By Table~\ref{tab:thresholds}, the cases left are $n=1$ for $k=3$, $n\le4$ for $k=4$ and $n\le7$ for $k=5$. Among these, $\ell=2$ for
+\[
+  (k,n)\in\{(3,1),(4,1),(4,2),(5,1),(5,2),(5,3)\}.
+\]
+Here \eqref{eq:threshold} holds for all $t$ by direct evaluation, and part \ref{r:two}, proved in Section~\ref{sec:two}, applies.
+
+The remaining cases are $(4,3)$, $(4,4)$, $(5,4)$, $(5,5)$, $(5,6)$ and $(5,7)$, with $\ell=3,4,3,4,4,5$. For these we give integer certificates. A certificate is a list of families $\mathcal F=\{M_1,\dots,M_q\}$ of proper nonempty subsets of $[k]$ with union $[k]$, together with multiplicities $\mu_{\mathcal F}\in\ZZ_{>0}$, such that
+\[
+  \sum_{\mathcal F}\mu_{\mathcal F}=k^n,\qquad
+  \sum_{\mathcal F\ni M}\mu_{\mathcal F}\le\ell\cdot\onto(n,k-\abs M)\quad\text{for every }M.
+\]
+The right-hand side of the inequality is the number of slots with missing set $M$ in $\ell$ copies, so a certificate yields $k^n$ disjoint covering groups. For $(4,4)$ one certificate is
+\begin{center}
+\begin{tabular}{lr@{\qquad}lr}
+\toprule
+family & $\mu$ & family & $\mu$\\
+\midrule
+$\{1\},\{2\},\{3\},\{4\}$ & 144 & $\{2,4\},\{1,2,3\}$ & 4\\
+$\{1,3\},\{2,4\}$ & 44 & $\{2,4\},\{1,3,4\}$ & 4\\
+$\{1,4\},\{2,3\}$ & 56 & $\{3,4\},\{1,2,4\}$ & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The multiplicities add up to $256=4^4$. The capacities are $4\cdot36=144$ for singletons, $4\cdot14=56$ for pairs and $4\cdot1=4$ for triples, and none is exceeded. The other five certificates have between $14$ and $31$ families, and are given in the ancillary file \texttt{certificates.json}. They were found by integer programming, and are checked in exact integer arithmetic by \texttt{verify.py}, independently of the solver.
+\end{proof}
+
+\section{Routing with two copies}\label{sec:two}
+
+\subsection{The criterion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:routing}\,\ref{r:two}]
+Let $\ell=2$, and write $W_{\ge t}$ and $W_{\le t}$ for the numbers of words in $[k]^n$ with support size at least $t$ and at most $t$.
+
+\emph{Necessity.} No word misses every label, so a covering group has at least two elements. Two copies contain $2k^n$ slots, so if they contain $k^n$ disjoint covering groups, every group is a pair and every slot is used. By \eqref{eq:cover}, a pair $\{w,w'\}$ is a covering group if and only if $\supp w\cap\supp w'=\emptyset$, which forces $\abs{\supp w}+\abs{\supp w'}\le k$. Let $t>k/2$. Each of the $2W_{\ge t}$ slots of support size at least $t$ is paired with a slot of support size at most $k-t<t$. Hence $2W_{\ge t}\le2W_{\le k-t}$.
+
+\emph{Sufficiency.} Consider the bipartite graph whose two sides are both $[k]^n$, with $w$ and $w'$ adjacent if their supports are disjoint. A perfect matching of this graph pairs the first copy with the second, and gives $k^n$ disjoint covering groups. By the integrality of the bipartite matching polytope, it is enough to find a fractional perfect matching.
+
+Let $W_s$ be the number of words with support size $s$. We first match sizes. Consider the transportation problem with supplies $(W_s)_s$ and demands $(W_{s'})_{s'}$, in which $s$ may be sent to $s'$ if $s+s'\le k$. The neighbourhood of a set of sizes with minimum $t$ is $\{s':s'\le k-t\}$. So by Hall's theorem the problem is feasible if and only if $W_{\ge t}\le W_{\le k-t}$ for all $t\in\{1,\dots,k\}$. For $t>k/2$ this is \eqref{eq:threshold}. For $t\le k/2$, taking complements turns it into $W_{\ge k-t+1}\le W_{\le t-1}$, which is \eqref{eq:threshold} for $k-t+1>k/2$.
+
+Let $(z_{s,s'})$ be a feasible solution. Distribute each $z_{s,s'}$ uniformly over all pairs $(w,w')$ with disjoint supports of sizes $s$ and $s'$. Such pairs exist when $z_{s,s'}>0$, since then $s+s'\le k$ and $W_s,W_{s'}>0$. The number of such pairs containing a given $w$ depends only on $s$ and $s'$, and similarly for $w'$. So every $w$ on the left with support size $s$ receives total weight $\sum_{s'}z_{s,s'}/W_s=1$, and likewise on the right. This is a fractional perfect matching.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:four}]
+If $(k/(k-1))^n>2$, apply Theorem~\ref{thm:exact} with $d=4$. Otherwise $\ell=2$, and Theorem~\ref{thm:exact} gives $2\le C_n\le3$. If $k\ge3$, then $(k/(k-1))^n\ne2$, and if \eqref{eq:threshold} holds for all $t$ then $C_n\le\Cp_n=2$. If $k=2$, then $n=1$, each of two copies of $D(a_1,a_2)$ forms a covering group, and $C_1=2$.
+\end{proof}
+
+\subsection{Explicit failures}
+
+The numbers $W_s(k,n)=\binom ks\onto(n,s)$ satisfy
+\begin{equation}\label{eq:rec}
+  W_s(k,n+1)=s\,W_s(k,n)+(k-s+1)\,W_{s-1}(k,n),\qquad W_s(k,0)=\delta_{s,0},
+\end{equation}
+so \eqref{eq:threshold} can be decided in exact integer arithmetic. Doing this for all $3\le k\le250$ and all $n$ with $(k/(k-1))^n<2$ gives the list \eqref{eq:list}; see Table~\ref{tab:fail}. For $(k,n)=(51,35)$ one has $51^{35}<2\cdot50^{35}$ and
+\begin{align*}
+ W_{\ge26}&=292756772978230933653540887753569586456504231817904128000000,\\
+ W_{\le25}&=289287691750580113647405602855015804246231469833246441614251,
+\end{align*}
+so $W_{\ge26}>W_{\le25}$ and $\Cp_{35}(S,U_{51})\ge3$. In order $3$, $C_{35}(S,U_{51})=2$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrcccc}
+\toprule
+$k$&$n$&$t$&$(k/(k-1))^n$&$(W_{\ge t}-W_{\le k-t})/k^n$&$\Cp_n$&$C_n$ ($d=3$)\\
+\midrule
+51&35&26&1.99988955&0.005960&$\ge3$&2\\
+64&44&33&1.99956110&0.002832&$\ge3$&2\\
+77&53&39&1.99934639&0.001026&$\ge3$&2\\
+139&96&70&1.99999325&0.003705&$\ge3$&2\\
+152&105&77&1.99984929&0.002148&$\ge3$&2\\
+165&114&83&1.99972816&0.000917&$\ge3$&2\\
+240&166&121&1.99992895&0.001983&$\ge3$&2\\
+\bottomrule
+\end{tabular}
+\caption{All pairs with $3\le k\le250$ and $(k/(k-1))^n<2$ for which two copies do not suffice for routing. The column $t$ gives the smallest $t>k/2$ violating \eqref{eq:threshold}.}
+\label{tab:fail}
+\end{table}
+
+\subsection{Infinitely many failures}
+
+Let $X=X_{k,n}$ be the support size of a uniformly random word in $[k]^n$, that is, the number of occupied cells when $n$ balls are thrown into $k$ cells. Its mean is $k(1-(1-1/k)^n)$, which is less than $k/2$ exactly when $(k/(k-1))^n<2$. Condition \eqref{eq:threshold} with the smallest admissible $t=\floor{k/2}+1$ reads $\PP(X\ge t)\le\PP(X\le k-t)$. For odd $k$ this says exactly that $\PP(X\le\frac{k-1}2)\ge\frac12$, a statement about the median of $X$. For even $k$ it says $\PP(X\le\frac k2)+\PP(X\le\frac k2-1)\ge1$, which is implied by $\PP(X\le\frac k2-1)\ge\frac12$ and implies $\PP(X\le\frac k2)\ge\frac12$. Because $X$ is negatively skewed, its median can lie above $k/2$ while its mean lies slightly below. We now make this precise.
+
+\begin{lemma}\label{lem:bernoulli}
+For $n\ge1$, $X_{k,n}$ has the distribution of a sum of independent Bernoulli variables.
+\end{lemma}
+This is known, in greater generality, from the work of Vatutin and Mikhailov \cite{VatutinMikhailov}; we include a short proof.
+\begin{proof}
+It suffices that $P_n(x)=\sum_sW_s(k,n)x^s$ has only real, nonpositive zeros, since then $P_n(x)/P_n(1)$ is a product of factors $1-p+px$ with $0\le p\le1$. By \eqref{eq:rec},
+\[
+  P_{n+1}=x\bigl(kP_n+(1-x)P_n'\bigr)=x(1-x)^{k+1}\frac{d}{dx}\bigl[(1-x)^{-k}P_n(x)\bigr].
+\]
+We show by induction that $P_n$ has $q=\min(n,k)$ distinct zeros in $(-\infty,0]$, one of them $0$. This holds for $P_1=kx$. Given it for $P_n$, which has degree $q$, Rolle's theorem yields $q-1$ zeros of the derivative strictly between those of $P_n$. If $q<k$, then $(1-x)^{-k}P_n(x)\to0$ as $x\to-\infty$, which gives one more zero to the left of them all. Together with the factor $x$ we obtain $\min(n+1,k)$ distinct zeros, which is the degree of $P_{n+1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:moments}
+Let $k\to\infty$ with $n=k\ln2+O(1)$. The variance $\sigma^2$ and third central moment $\kappa_3$ of $X_{k,n}$ satisfy
+\[
+  \sigma^2=\frac{1-\ln2}{4}\,k+O(1),\qquad \kappa_3=-\frac{\ln2\,(3\ln2-2)}{8}\,k+O(1).
+\]
+\end{lemma}
+\begin{proof}
+Let $Z=k-X$ be the number of empty cells and $\lambda=n/k$. The factorial moments of $Z$ are $\EE[Z(Z-1)\cdots(Z-j+1)]=k^j\rho_j$ with $\rho_j=(1-\tfrac jk)^n\prod_{i<j}(1-\tfrac ik)$. Expanding logarithms,
+\begin{align*}
+  \ln\frac{\rho_2}{\rho_1^2}&=-\frac{1+\lambda}{k}-\frac{2\lambda+\frac12}{k^2}+O(k^{-3}),\\
+  \ln\frac{\rho_3}{\rho_1^3}&=-\frac{3(1+\lambda)}{k}-\frac{8\lambda+\frac52}{k^2}+O(k^{-3}).
+\end{align*}
+With $q=e^{-\lambda}=\rho_1+O(1/k)$, the first three factorial cumulants of $Z$ are therefore
+\begin{align*}
+ f_1&=k\rho_1=kq+O(1),\\
+ f_2&=k^2(\rho_2-\rho_1^2)=-kq^2(1+\lambda)+O(1),\\
+ f_3&=k^3(\rho_3-3\rho_2\rho_1+2\rho_1^3)=kq^3(3\lambda^2+4\lambda+2)+O(1).
+\end{align*}
+In $f_3$ the terms of order $k^2$ cancel. The variance of $Z$ is $f_2+f_1$ and its third central moment is $f_3+3f_2+f_1$. Substituting $\lambda=\ln2+O(1/k)$ and $q=\frac12+O(1/k)$ gives $\frac{1-\ln2}4k+O(1)$ and $\frac{3(\ln2)^2-2\ln2}8k+O(1)$. Passing from $Z$ to $X$ preserves the variance and changes the sign of the third central moment.
+\end{proof}
+
+\begin{lemma}\label{lem:edge}
+Let $X$ be a sum of independent Bernoulli variables with mean $\mu$, variance $\sigma^2\ge1$ and third central moment $\kappa_3$. For every $K>0$ there is a constant $c_K$, depending only on $K$, such that for all integers $u$ with $\abs{u+\frac12-\mu}\le K$,
+\[
+  \Bigl|\,\PP(X\le u)-\frac12-\frac{\varphi(0)}{\sigma}\Bigl(u+\tfrac12-\mu+\frac{\kappa_3}{6\sigma^2}\Bigr)\Bigr|\le\frac{c_K}{\sigma^2},\qquad\varphi(0)=\frac1{\sqrt{2\pi}}.
+\]
+\end{lemma}
+\begin{proof}
+Constants in $O(\cdot)$ depend only on $K$. Let $X$ be the sum of variables with success probabilities $p_j$, and let $q_j=1-p_j$, $y=u+\frac12-\mu$ and $f(t)=\EE e^{it(X-\mu)}$. For an integer $j$, the integral $\frac1{2\pi}\int_{-\pi}^{\pi}\frac{\sin((j+1/2)t)}{\sin(t/2)}\,dt$ equals $1$ if $j\ge0$ and $-1$ if $j<0$. Taking $j=u-X$ and expectations,
+\begin{equation}\label{eq:fourier}
+  2\,\PP(X\le u)-1=\frac1{2\pi}\int_{-\pi}^{\pi}\frac{\operatorname{Im}\bigl(e^{ity}\,\overline{f(t)}\bigr)}{\sin(t/2)}\,dt .
+\end{equation}
+
+\emph{The range $1\le\abs t\le\pi$.} We have $\abs{f(t)}^2=\prod_j(1-4p_jq_j\sin^2(t/2))\le e^{-4\sigma^2\sin^2(t/2)}$. So this range contributes $O(e^{-2\sigma^2\sin^2(1/2)})=O(\sigma^{-2})$.
+
+\emph{The range $\abs t\le1$.} The fourth derivative of $t\mapsto\ln(q_j+p_je^{it})$ is $\omega(1-6\omega)$ with $\omega=p_jq_je^{it}/(q_j+p_je^{it})^2$. Here $\abs{q_j+p_je^{it}}^2\ge\cos^2(t/2)\ge\frac34$, so $\abs\omega\le\frac43p_jq_j\le\frac13$, and the fourth derivative is at most $4p_jq_j$ in absolute value. Taylor's formula, summed over $j$, gives
+\[
+  \overline{f(t)}=\exp\Bigl(-\frac{\sigma^2t^2}2+\frac{i\kappa_3t^3}6+R(t)\Bigr),\qquad \abs{R(t)}\le\frac{\sigma^2t^4}6\le\frac{\sigma^2t^2}6 .
+\]
+Put $A=yt+\kappa_3t^3/6$, and note that $\abs{\kappa_3}=\abs{\sum_jp_jq_j(1-2p_j)}\le\sigma^2$. Since $\abs{e^R-1}\le\abs Re^{\abs R}$,
+\[
+  \operatorname{Im}\bigl(e^{ity}\,\overline{f(t)}\bigr)=e^{-\sigma^2t^2/2}\sin A+O\bigl(\sigma^2t^4e^{-\sigma^2t^2/3}\bigr).
+\]
+Using $\sin A=A+O(\abs A^3)$ and $1/\sin(t/2)=2/t+O(\abs t)$, the integrand in \eqref{eq:fourier} is
+\[
+  \Bigl(2y+\frac{\kappa_3t^2}3\Bigr)e^{-\sigma^2t^2/2}+O\bigl((\sigma^2\abs t^3+t^2+\sigma^2t^4+\sigma^6t^8)\,e^{-\sigma^2t^2/3}\bigr).
+\]
+The error terms integrate to $O(\sigma^{-2})$. Extending the main term to all real $t$ changes the integral by $O(\sigma^{-2})$, and
+\[
+  \frac1{2\pi}\int_{-\infty}^\infty\Bigl(2y+\frac{\kappa_3t^2}3\Bigr)e^{-\sigma^2t^2/2}\,dt=\frac{\varphi(0)}\sigma\Bigl(2y+\frac{\kappa_3}{3\sigma^2}\Bigr).
+\]
+Dividing by $2$ gives the claim.
+\end{proof}
+
+\begin{remark}\label{rem:volkova}
+Lemma~\ref{lem:edge} can also be deduced from a theorem of Volkova \cite[Thm.~1]{Volkova}. For $\sigma\ge10$ it bounds
+\[
+  \sup_u\,\Bigl|\PP(X\le u)-G\Bigl(\frac{u+\frac12-\mu}\sigma\Bigr)\Bigr|,\qquad G(x)=\Phi(x)+\frac{\kappa_3}{6\sigma^3}(1-x^2)\varphi(x),
+\]
+explicitly in terms of $\sigma$ and the third and fourth cumulants, where $\Phi$ and $\varphi$ are the standard normal distribution function and density. Writing $\beta_3=\abs{\kappa_3}/\sigma^2$ and $\beta_4=\abs{\kappa_4}/\sigma^2$, the bound \cite[(4)]{Volkova} reads
+\[
+  \frac{0.05\beta_4+0.1\beta_3^2+0.08}{\sigma^2}+\frac{0.05\beta_3+0.17\beta_3\beta_4+0.056}{\sigma^3}+\frac{0.06\beta_4^2+0.27\beta_4+0.002}{\sigma^4}.
+\]
+For sums of independent indicators $\beta_3,\beta_4\le1$ \cite[Remark~1]{Volkova}, since $\kappa_3=\sum_jp_jq_j(1-2p_j)$ and $\kappa_4=\sum_jp_jq_j(1-6p_jq_j)$. With $\sigma\ge10$ the bound is therefore at most $(0.23+0.0276+0.00332)\,\sigma^{-2}<0.261\,\sigma^{-2}$. For $\abs{u+\frac12-\mu}\le K$ the argument $x$ of $G$ is $O(1/\sigma)$, and expanding $G$ at $0$ gives the lemma. Theorem~2 of \cite{Volkova}, with one particle in each group, is the case of the number $k-X_{k,n}$ of empty cells. Neither result addresses \eqref{eq:threshold}. The condition $\sigma\ge10$ requires $k$ to be about $1300$ or more when $n\approx k\ln2$, so it does not cover the pairs in Table~\ref{tab:fail}; those are established by exact integer computation.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:routing}\,\ref{r:inf}]
+Let $\eta=\frac{\ln2\,(3\ln2-2)}{12(1-\ln2)}>0$, so that $\kappa_3/(6\sigma^2)=-\eta+O(1/k)$ by Lemma~\ref{lem:moments}. Fix $0<\varepsilon<\eta$. For given $k$ let $n=\floor{(k-\frac12)\ln2}$ and $\delta=(k-\frac12)\ln2-n\in[0,1)$. Since $\ln2$ is irrational, $\delta$ is equidistributed in $[0,1)$ as $k$ varies. So the set of $k$ with
+\begin{equation}\label{eq:window}
+  \varepsilon\le\delta\le2\eta-\varepsilon
+\end{equation}
+has density $2\eta-2\varepsilon$. We show that for all large $k$ in this set, $(k/(k-1))^n<2$ and \eqref{eq:threshold} fails. As $\varepsilon$ is arbitrary, this proves the claim.
+
+Let $\mu=\EE X$ and $\Delta=k/2-\mu=k\bigl((1-\tfrac1k)^n-\tfrac12\bigr)$. Since $-\ln(1-\frac1k)=\frac1{k-1/2}+O(k^{-3})$,
+\[
+  \Bigl(1-\frac1k\Bigr)^n=\exp\Bigl(-\frac{n}{k-\frac12}+O(k^{-2})\Bigr)=\frac12\exp\Bigl(\frac{\delta}{k-\frac12}+O(k^{-2})\Bigr),
+\]
+and so $\Delta=\frac\delta2+O(1/k)$. By \eqref{eq:window}, $\Delta>0$ for large $k$, which means $(k/(k-1))^n<2$. As $(k/(k-1))^n>1$, we have $\ell=2$.
+
+By Lemma~\ref{lem:moments}, $\sigma^2$ grows linearly in $k$. By Lemma~\ref{lem:bernoulli} we may apply Lemma~\ref{lem:edge} to $X$. Since $\mu=k/2-\Delta$ with $\Delta$ bounded, it gives
+\begin{equation}\label{eq:edge}
+  \PP(X\le u)=\frac12+\frac{\varphi(0)}{\sigma}\Bigl(u+\tfrac12-\mu+\frac{\kappa_3}{6\sigma^2}\Bigr)+O(\sigma^{-2})
+\end{equation}
+uniformly for integers $u$ with $\abs{u+\frac12-\frac k2}\le\frac12$.
+
+Let $t=\floor{k/2}+1$ be the smallest integer exceeding $k/2$. Inequality \eqref{eq:threshold} for this $t$ says $\PP(X\ge t)\le\PP(X\le k-t)$, that is, $\PP(X\le t-1)+\PP(X\le k-t)\ge1$. We apply \eqref{eq:edge} with $u=t-1$ and $u=k-t$. These are both $\frac{k-1}2$ if $k$ is odd, and $\frac k2$ and $\frac k2-1$ if $k$ is even. The two values of $u+\frac12$ add up to $k$, so
+\[
+  \PP(X\le t-1)+\PP(X\le k-t)-1=\frac{2\varphi(0)}{\sigma}\bigl(\Delta-\eta+O(1/\sigma)\bigr).
+\]
+By \eqref{eq:window}, $\Delta-\eta\le-\frac\varepsilon2+O(1/k)$. Since $\sigma\to\infty$, the right-hand side is negative for large $k$ and \eqref{eq:threshold} fails. By part \ref{r:two}, $\Cp_n(S,U_k)\ge3$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:routing}\,\ref{r:inf} gives a lower bound for the lower density only; we do not prove that the density exists, nor that it equals $2\eta$. The argument suggests that failures occur essentially when $0<\delta<2\eta$, which would give density exactly $2\eta$. The seven values of $k$ in \eqref{eq:list} make up a proportion $7/248\approx0.028$ of the range $3\le k\le250$, compared with $2\eta\approx0.030$.
+\end{remark}
+
+\section{The local--global obstruction}\label{sec:local}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+\ref{l:loc} It is enough to treat $n=1$ and take Kronecker powers. Let $p$ be a prime. At least one of $a,b$ is a unit in $\ZZ_{(p)}$. If $a$ is, apply $\diag(a^{-1},a)$ to the first leg and the identity to the others; this maps $D(a,b)$ to $D(1,ab)$. If $b$ is, first exchange the two basis vectors on every leg and then argue in the same way. The argument over $\QQ$ is identical.
+
+\ref{l:two} Choose $u,v\in\ZZ$ with $ua+vb=1$. Then
+\[
+  \begin{pmatrix}u&v\\-b&a\end{pmatrix}\begin{pmatrix}a&0\\0&b\end{pmatrix}\begin{pmatrix}1&-vb\\1&ua\end{pmatrix}=\begin{pmatrix}1&0\\0&ab\end{pmatrix},
+\]
+and Kronecker powers give the statement for all $n$.
+
+\ref{l:glob} Let $N=2^n$, and write $S^{\otimes n}=\sum_{i=1}^Ns_ie_i^{\otimes d}$ and $T^{\otimes n}=\sum_{i=1}^Nt_ie_i^{\otimes d}$. Every $s_i$ is a product of $n$ factors from $\{a,b\}$, so $s_i>1$, while some $t_{i_0}$ equals $1$. Suppose that integer matrices $M^{(1)},\dots,M^{(d)}$ map $S^{\otimes n}$ to $T^{\otimes n}$. Each flattening of $T^{\otimes n}$ along one leg has rank $N$ over $\QQ$, so every $M^{(q)}$ is invertible over $\QQ$.
+
+Fix $i$ and two distinct legs $q,q'$. For each other leg $g$ let $y^{(g)}\in\QQ^N$ be the vector with $(y^{(g)})^{\top}M^{(g)}e_j=\delta_{ij}$ for all $j$. Contracting these legs with the vectors $y^{(g)}$ leaves only the $i$-th source term:
+\[
+  s_i\,(M^{(q)}e_i)(M^{(q')}e_i)^{\top}=\sum_{j=1}^N\Bigl(t_j\prod_{g\ne q,q'}y^{(g)}_j\Bigr)e_je_j^{\top}.
+\]
+This step uses $d\ge3$, so that at least one leg is contracted. The left-hand side is a nonzero matrix of rank one and the right-hand side is diagonal. Hence both are multiples of a single $e_je_j^{\top}$, and $M^{(q)}e_i$ and $M^{(q')}e_i$ are nonzero multiples of the same basis vector $e_{\pi(i)}$. As $q,q'$ were arbitrary, $\pi(i)$ does not depend on the leg, and $\pi$ is a permutation because the matrices are invertible. Writing $M^{(q)}e_i=\lambda^{(q)}_ie_{\pi(i)}$ with $\lambda_i^{(q)}\in\ZZ$, we get $t_{\pi(i)}=s_i\prod_q\lambda_i^{(q)}$. For $\pi(i)=i_0$ this says $s_i\mid1$, a contradiction. So $C_n(S,T)\ge2$.
+
+For the upper bound we use Lemma~\ref{lem:route}. Index the terms by $w\in\{0,1\}^n$ so that $s_w=a^{\abs w}b^{n-\abs w}$ and $t_w=(ab)^{\abs w}$, where $\abs w$ is the number of ones, and let $\bar w$ be the complement of $w$. As $\gcd(a,b)=1$,
+\[
+  \gcd(s_w,s_{\bar w})=(ab)^{\min(\abs w,\,n-\abs w)}\ \big|\ t_w .
+\]
+Let $G_w$ consist of $w$ in the first copy and $\bar w$ in the second. These sets are pairwise disjoint, so $\Cp_n(S,T)\le2$.
+\end{proof}
+
+\section{Verification}\label{sec:verify}
+
+The theorems are proved in the text, apart from finite computations in integer arithmetic: Table~\ref{tab:thresholds}, the five certificates not printed in Section~\ref{sec:absorb}, and the evaluation of \eqref{eq:threshold} for $k\le250$, which gives the list \eqref{eq:list} and Table~\ref{tab:fail}. All ancillary files are distributed with this article at \href{https://doi.org/10.5281/zenodo.24992334}{doi:10.5281/zenodo.24992334}, together with a description of how to run them. The script \texttt{verify.py} carries these out using only the Python standard library, and also checks all eight coefficients in Example~\ref{ex:four}. The script \texttt{interpolate.py} constructs restrictions along the lines of the proof of Theorem~\ref{thm:interp}, with nodes in the residue classes of Step~2, and checks every coefficient of the result. It was run successfully in orders $3$, $4$ and $5$, including one tensor from Theorem~\ref{thm:sep} in each of these orders, and for several targets other than unit tensors. The script \texttt{audit\_volkova.py} compares Lemmas~\ref{lem:moments} and~\ref{lem:edge} and the bound of \cite{Volkova} with the computed distribution of $X_{k,n}$ in floating-point arithmetic; this is a numerical check and no proof depends on it.
+
+\section{Open problems}
+
+\begin{problem}
+For $d\ge4$, is $C_n(S,U_k)=\ceil{(k/(k-1))^n}$ for all $k$ and $n$? In order $4$ the undecided case with the smallest $k$ is $(k,n)=(51,35)$, where $C_{35}\in\{2,3\}$.
+\end{problem}
+
+\begin{problem}\label{prob:m0}
+For given $d$ and $r$, what is the least $m_0$ such that the equivalence of \ref{g:Z} and \ref{g:loc} in Theorem~\ref{thm:interp} holds for all $m\ge m_0$? Theorem~\ref{thm:interp} gives $m_0\le(d-1)(r-1)+2$. For instance, does $D(30,154,273,715)$ restrict to $U_2$ in order $4$?
+\end{problem}
+
+\begin{problem}
+Does routing attain the lower bound for all $6\le k\le50$ and all $n$? By Theorem~\ref{thm:routing}\,\ref{r:two} and the computation in Section~\ref{sec:two} it does when $(k/(k-1))^n<2$, and by Proposition~\ref{prop:absorb} it does for large $n$. The intermediate range, where at least three copies are needed, is open.
+\end{problem}
+
+\begin{problem}
+The integers produced by the proof of Theorem~\ref{thm:interp} are very large. For unit targets and fixed $d$ and $r$, are there always restrictions with entries bounded by a polynomial in $m$ and $\max_j\abs{a_j}$?
+\end{problem}
+
+\section*{Request for independent review}
+The author is an independent researcher without institutional support or access to large-scale computing, which limits how far results of this kind can be checked by one person. The proofs have not yet been reviewed by independent experts. The author therefore asks the mathematical and scientific community to examine them, to reproduce the computations with the ancillary files, and to report any error or earlier result. Formal verification in a proof assistant, and computations beyond the range $k\le250$, would be especially welcome.
+
+\section*{Use of AI tools}
+OpenAI GPT-6.2 was used in developing some of the theorems and proofs, and to help with the writing, as English is not the author's first language. The author takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+
+\bibitem{Baranyai}
+Zs.~Baranyai, On the factorization of the complete uniform hypergraph, in: \emph{Infinite and Finite Sets}, Colloq.\ Math.\ Soc.\ J\'anos Bolyai \textbf{10}, North-Holland, 1975, pp.~91--108.
+
+\bibitem{Kruskal}
+J.~B.~Kruskal, Three-way arrays: rank and uniqueness of trilinear decompositions, with application to arithmetic complexity and statistics, \emph{Linear Algebra Appl.} \textbf{18} (1977), 95--138.
+
+\bibitem{Sheshadri}
+K.~Sheshadri, Coefficient-space computation and arithmetic tensor complexity: Deterministic algorithms, integral descent, and smoothability, preprint, \href{https://arxiv.org/abs/2612.00999}{arXiv:2612.00999v1}, 2026.
+
+\bibitem{Strassen}
+V.~Strassen, The asymptotic spectrum of tensors, \emph{J.\ Reine Angew.\ Math.} \textbf{384} (1988), 102--152.
+
+\bibitem{VatutinMikhailov}
+V.~A.~Vatutin and V.~G.~Mikhailov, Limit theorems for the number of empty cells in an equiprobable scheme for group allocation of particles, \emph{Theory Probab.\ Appl.} \textbf{27} (1983), no.~4, 734--743.
+
+\bibitem{Volkova}
+A.~Yu.~Volkova, A refinement of the central limit theorem for sums of independent random indicators, \emph{Theory Probab.\ Appl.} \textbf{40} (1995), no.~4, 791--794; Russian original: \emph{Teor.\ Veroyatnost.\ i Primenen.} \textbf{40} (1995), no.~4, 885--888.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1 @@
+2*eta=0.029908 observed density 0.030040053404539385 prediction agrees 1498 of 1498 []

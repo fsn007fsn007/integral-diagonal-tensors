@@ -1,0 +1,11 @@
+n=   1  copies=2  copies^(1/n)=2.000000
+n=   2  copies=3  copies^(1/n)=1.732051
+n=   3  copies=4  copies^(1/n)=1.587401
+n=   5  copies=6  copies^(1/n)=1.430969
+n=  10  copies=16  copies^(1/n)=1.319508
+n=  20  copies=103  copies^(1/n)=1.260787
+n=  50  copies=31451  copies^(1/n)=1.230135
+n= 100  copies=388197262  copies^(1/n)=1.218682
+n= 200  copies=58721269904315807  copies^(1/n)=1.212953
+n= 400  copies=1316778231188473411518096973347694  copies^(1/n)=1.210037
+(1+sqrt2)/2 = 1.2071067811865475

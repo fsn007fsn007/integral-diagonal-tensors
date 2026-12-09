@@ -1,0 +1,35 @@
+== S4 witnesses
+ symmetric witness (A,A,C): True {(0, 0, 0): 1, (0, 0, 1): 0, (0, 1, 0): 0, (0, 1, 1): 0, (1, 0, 0): 0, (1, 0, 1): 0, (1, 1, 0): 0, (1, 1, 1): 1}
+ interpolation witness (A,B,B): True {(0, 0, 0): 1, (0, 0, 1): 0, (0, 1, 0): 0, (0, 1, 1): 0, (1, 0, 0): 0, (1, 0, 1): 0, (1, 1, 0): 0, (1, 1, 1): 1}
+ pairwise gcds [2, 3, 7, 5, 11, 13]
+== A>=B thresholds
+ k=3 union=2 exact=2 sporadic=[]
+ k=4 union=5 exact=5 sporadic=[]
+ k=5 union=9 exact=8 sporadic=[]
+ k=6 union=13 exact=12 sporadic=[]
+ k=7 union=17 exact=17 sporadic=[]
+ k=8 union=22 exact=22 sporadic=[]
+ k=9 union=27 exact=27 sporadic=[]
+ k=10 union=33 exact=32 sporadic=[]
+ k=11 union=39 exact=38 sporadic=[]
+ k=12 union=44 exact=44 sporadic=[]
+== two-copy packing criterion, all k<=250
+  fails (51, 35) t: [26, 27] ratio 1.99988955 excess 0.005960
+  fails (64, 44) t: [33, 34] ratio 1.99956110 excess 0.002832
+  fails (77, 53) t: [39, 40] ratio 1.99934639 excess 0.001026
+  fails (139, 96) t: [70, 71, 72, 73] ratio 1.99999325 excess 0.003705
+  fails (152, 105) t: [77, 78, 79] ratio 1.99984929 excess 0.002148
+  fails (165, 114) t: [83, 84] ratio 1.99972816 excess 0.000917
+  fails (240, 166) t: [121, 122, 123, 124] ratio 1.99992895 excess 0.001983
+ total [(51, 35), (64, 44), (77, 53), (139, 96), (152, 105), (165, 114), (240, 166)]
+ 51^35 = 582044464728811047300946490608585390702735701651150569614251 
+ hi = 292756772978230933653540887753569586456504231817904128000000 
+ lo = 289287691750580113647405602855015804246231469833246441614251 
+ diff = 3469081227650820006135284898553782210272761984657686385749 3.4691e+57 True
+== packing certificates
+ k=4 n=3 copies=3 groups=64 patterns=14 OK
+ k=4 n=4 copies=4 groups=256 patterns=6 OK
+ k=5 n=4 copies=3 groups=625 patterns=28 OK
+ k=5 n=5 copies=4 groups=3125 patterns=15 OK
+ k=5 n=6 copies=4 groups=15625 patterns=31 OK
+ k=5 n=7 copies=5 groups=78125 patterns=26 OK

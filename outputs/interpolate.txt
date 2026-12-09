@@ -1,0 +1,10 @@
+a= [30, 154, 273, 715] b= [1, 1] d= 3 verified=True, largest entry has 31 digits
+a= [30030, 222870, 1442518, 3095547, 9061195] b= [1, 1] d= 4 verified=True, largest entry has 188 digits
+a= [6469693230, 60725494830, 492602652030, 3343882223066, 7951503718977, 27780328119115] b= [1, 1] d= 5 verified=True, largest entry has 744 digits
+a= [6, 10, 15, 7, 11, 13] b= [1, 1, 1] d= 3 verified=True, largest entry has 95 digits
+a= [2, 2, 3, 3, 5, 5, 7, 7] b= [1, 1, 1] d= 4 verified=True, largest entry has 251 digits
+a= [4, 6, 9, 10] b= [1, 6] d= 3 verified=True, largest entry has 11 digits
+a= [4, 6, 9, 10, 15, 25] b= [1, 2, -30] d= 3 verified=True, largest entry has 75 digits
+a= [8, 12, 18, 27, 5] b= [1, -12] d= 4 verified=True, largest entry has 34 digits
+a= [2, 3, 4, 9, 8, 27] b= [1, 6, 0] d= 3 verified=True, largest entry has 66 digits
+a= [6, 10, 15, 12, 20] b= [1, 60] d= 4 verified=True, largest entry has 39 digits
